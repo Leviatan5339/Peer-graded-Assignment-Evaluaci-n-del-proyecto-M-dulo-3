@@ -1,0 +1,8 @@
+{
+  "name": "api-destinos",
+  "version": "1.0.0",
+  "description": "API Express para la app NativeScript (Modulo 3)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}

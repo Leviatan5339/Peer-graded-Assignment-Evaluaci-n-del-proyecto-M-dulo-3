@@ -1,3 +1,5 @@
+import { StoreModule } from '@ngrx/store'
+import { destinosReducer } from './state/destinos.reducer'
 import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core'
 import { NativeScriptModule } from '@nativescript/angular'
 import { NativeScriptUISideDrawerModule } from 'nativescript-ui-sidedrawer/angular'
@@ -7,7 +9,8 @@ import { AppComponent } from './app.component'
 
 @NgModule({
   bootstrap: [AppComponent],
-  imports: [AppRoutingModule, NativeScriptModule, NativeScriptUISideDrawerModule],
+  imports: [
+    StoreModule.forRoot({ destinos: destinosReducer }),AppRoutingModule, NativeScriptModule, NativeScriptUISideDrawerModule],
   declarations: [AppComponent],
   schemas: [NO_ERRORS_SCHEMA],
 })

@@ -1,13 +1,29 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
+<ActionBar>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
-
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Inicio" class="action-bar-title"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, auto, *">
+  <Label row="0" [text]="'Hola, ' + usuario" class="destino-saludo" fontSize="20"></Label>
+  <GridLayout row="1" columns="*, auto" class="m-x-12">
+    <Label col="0" text="Leidos con Leer ahora" class="destino-nombre"></Label>
+    <Button col="1" text="Limpiar" (tap)="limpiar()"></Button>
+  </GridLayout>
+
+  <Label row="2" *ngIf="(leidos$ | async)?.length === 0" textWrap="true" class="destino-desc m-x-12 m-t-12"
+    text="Aun no has leido nada. Ve a Favoritos y pulsa Leer ahora."></Label>
+
+  <ListView row="2" [items]="leidos$ | async" separatorColor="transparent">
+    <ng-template let-item="item">
+      <GridLayout columns="auto, *" class="destino-card">
+        <Image col="0" src="res://ic_destino" width="40" height="40" class="m-r-10"></Image>
+        <StackLayout col="1">
+          <Label [text]="item.nombre" class="destino-nombre"></Label>
+          <Label [text]="item.descripcion" class="destino-desc" textWrap="true"></Label>
+        </StackLayout>
+      </GridLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

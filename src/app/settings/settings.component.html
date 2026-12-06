@@ -1,13 +1,16 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
+<ActionBar>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
-
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Settings" class="action-bar-title"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout class="m-x-12 m-t-12">
+  <Label text="Usuario actual" class="destino-desc"></Label>
+  <Label [text]="usuario" class="destino-nombre"></Label>
+  <Button text="Editar usuario" (tap)="editarUsuario()"></Button>
+
+  <Label text="URL de la API (ngrok)" class="destino-desc m-t-12"></Label>
+  <TextField #urlApi [text]="apiUrl" hint="https://xxxx.ngrok-free.app" autocorrect="false" autocapitalizationType="none"></TextField>
+  <Button text="Guardar URL" (tap)="guardarUrl(urlApi.text)"></Button>
+</StackLayout>

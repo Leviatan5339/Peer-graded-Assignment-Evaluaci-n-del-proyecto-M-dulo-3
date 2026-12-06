@@ -1,0 +1,7 @@
+<ActionBar title="Editar usuario"></ActionBar>
+
+<StackLayout class="m-x-12 m-t-12">
+  <Label text="Nombre de usuario" class="destino-desc"></Label>
+  <TextField #campo [text]="nombre" hint="Tu nombre"></TextField>
+  <Button text="Guardar" (tap)="guardar(campo.text)"></Button>
+</StackLayout>

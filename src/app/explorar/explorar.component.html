@@ -1,0 +1,29 @@
+<ActionBar>
+  <GridLayout columns="50, *">
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Explorar" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, auto, *">
+  <!-- Formulario de busqueda: caja de texto y boton -->
+  <GridLayout row="0" columns="*, auto" class="m-x-12">
+    <TextField col="0" hint="Buscar destino en la API..." [(ngModel)]="texto" returnKeyType="search" (returnPress)="buscar()"></TextField>
+    <Button col="1" text="Buscar" (tap)="buscar()"></Button>
+  </GridLayout>
+  <Label row="1" [text]="mensaje" textWrap="true" class="destino-desc m-x-12"></Label>
+
+  <ListView row="2" [items]="resultados" separatorColor="transparent">
+    <ng-template let-item="item">
+      <GridLayout columns="auto, *, auto" class="destino-card">
+        <Image col="0" src="res://ic_destino" width="40" height="40" class="m-r-10"></Image>
+        <StackLayout col="1">
+          <Label [text]="item.nombre" class="destino-nombre"></Label>
+          <Label [text]="item.descripcion" class="destino-desc" textWrap="true"></Label>
+        </StackLayout>
+        <!-- Icono para guardar como favorito -->
+        <Button col="2" [text]="estrella(item)" (tap)="alternarFavorito(item)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

@@ -1,0 +1,26 @@
+<ActionBar>
+  <GridLayout columns="50, *">
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Favoritos" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, *">
+  <Label row="0" *ngIf="(favoritos$ | async)?.length === 0" textWrap="true" class="destino-desc m-x-12 m-t-12"
+    text="Aun no tienes favoritos. Ve a Explorar y toca la estrella."></Label>
+
+  <ListView row="1" [items]="favoritos$ | async" separatorColor="transparent">
+    <ng-template let-item="item">
+      <GridLayout columns="*, auto" class="destino-card">
+        <StackLayout col="0">
+          <Label [text]="item.nombre" class="destino-nombre"></Label>
+          <Label [text]="item.descripcion" class="destino-desc" textWrap="true"></Label>
+        </StackLayout>
+        <StackLayout col="1">
+          <Button text="Leer ahora" (tap)="leer(item)"></Button>
+          <Button text="Quitar" (tap)="quitar(item)"></Button>
+        </StackLayout>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

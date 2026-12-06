@@ -1,21 +1,28 @@
-# Mis Destinos - NativeScript Modulo 2
+# Mis Destinos - NativeScript Modulo 3
 
-Continuacion del proyecto del Modulo 1 (plantilla `@nativescript/template-drawer-navigation-ng`).
+Continuacion de los modulos 1 y 2 (plantilla `@nativescript/template-drawer-navigation-ng`).
 
-## Que se agrego en este modulo (`src/app/buscar/`)
-- **Pagina de busqueda** (`BuscarComponent`, ruta `/buscar`, opcion "Buscar" en el side drawer).
-- **ListView con plantilla anidada con FlexboxLayout** (`buscar.component.html`).
-- **Navegacion de listado a detalle**: `onItemTap` usa `RouterExtensions.navigate(['/destinos/detalle', id])`.
-- **Pull to refresh** con el plugin `@nativescript-community/ui-pulltorefresh`: al jalar la lista se agrega un destino aleatorio de un servicio (`DestinosService.agregarAleatorio`).
-- **Dialogo tipo action** (`Dialogs.action`) con el boton "Categoria": modifica el atributo `categoria` del objeto.
-- **Toast** (`ToastService`, `android.widget.Toast`) para avisar de altas, cambios de categoria, favoritos y refresh. En iOS se usa un aviso simple.
-- **Two way binding** `[(ngModel)]` en el filtro de busqueda y en el formulario de alta.
-- **Validador personalizado** con directiva (`MinLongitudDirective`, `[minLongitud]="3"`).
-- **Deteccion de gestos**: `(longPress)` sobre el boton de estrella para marcar favorito.
-- **Animacion**: el boton de estrella rota 360 grados con `view.animate({ rotate: 360 })`.
-- **Splash screen personalizado para Android**: `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml` + `splash_logo.png` (fondo verde y logo propio).
+## Que se agrego
+1. **API Express** (`servidor/server.js`): `GET /api/destinos?q=texto` filtra por querystring.
+2. **Listado con formulario de busqueda** (`src/app/explorar`): caja de texto + boton Buscar, resultados filtrados por la API.
+3. **Variable de configuracion de la URL de ngrok**: `src/app/config.ts` (`CONFIG.apiUrl`). Tambien editable en Settings.
+4. **Service de Angular que hace el HTTP** (`src/app/servicios/api-destinos.service.ts`, usa `Http.request` de `@nativescript/core`); los componentes solo lo llaman.
+5. **Settings** (`src/app/settings`): lee el nombre de usuario persistente con `ApplicationSettings` (`ConfiguracionService`).
+6. **Pantalla para editar el usuario** (`src/app/usuario`): guarda con `ApplicationSettings`.
+7. **Icono de favorito** (estrella) en el listado de Explorar.
+8. **Favoritos** listados en la seccion Favoritos (`src/app/favoritos`).
+9. **"Leer ahora"** en Favoritos despacha la action `leerAhora` al store de Redux (NgRx, `src/app/state`).
+10. **Pantalla principal** (`src/app/home`): lista de lo leido, actualizada reactivamente con `store.select(selectLeerAhora)`.
 
-## Ejecutar
+## Ejecutar la API
+```
+cd servidor
+npm install
+node server.js
+```
+Para exponerla: `ngrok http 3000` y pegar la URL en `src/app/config.ts` (o en Settings dentro de la app).
+
+## Ejecutar la app
 ```
 npm install
 ns run android
